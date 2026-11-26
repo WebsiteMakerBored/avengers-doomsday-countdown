@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Avengers: Doomsday Countdown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#050706;--bg-2:#0b100d;--card:#101713;
+  --doom:#2fd16b;--doom-2:#75e99d;
+  --text:#f2f5f2;--text-2:#a1aaa4;--line:#2a2f33;
+  --metal:#b8c0c8;--glow:rgba(47,209,107,.22);
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s6:48px;
+  --r:6px;--r-sm:4px;
+  --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --display:"Bebas Neue",var(--font);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:dark;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#0a110c 0,var(--bg) 480px);color:var(--text);font:400 15px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+/* film grain */
+body::before{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.09;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.4 0 0 0 -.45'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--doom);outline-offset:3px}
+button{font:inherit;color:inherit}
+
+.wrap{max-width:640px;margin:0 auto;padding:0 var(--s3)}
+nav{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s2);padding:20px 0 0}
+.logo{margin:0;font-family:var(--display);font-weight:400;line-height:.88}
+.logo .pre{display:block;font-size:26px;letter-spacing:.03em;color:var(--metal)}
+.logo .doom{display:block;font-size:clamp(54px,16vw,88px);letter-spacing:.015em;color:var(--doom);-webkit-text-stroke:1.5px var(--doom);text-shadow:0 0 26px var(--glow)}
+.dateline{margin:10px 0 0;font-size:13px;color:var(--text-2)}
+
+.rise{animation:rise .45s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Hero: angled top-right edge, hairline border drawn by an inset panel */
+.hero{position:relative;isolation:isolate;margin-top:var(--s3);padding:var(--s2) var(--s2) 12px;background:rgba(184,192,200,.4);clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,0 100%)}
+.hero::before{content:"";position:absolute;inset:1px;z-index:-1;background:linear-gradient(160deg,#111b14,#0a0f0c);clip-path:polygon(0 0,calc(100% - 23.4px) 0,100% 23.4px,100% 100%,0 100%)}
+.select{position:relative;display:flex;align-items:center}
+.select select{width:100%;appearance:none;-webkit-appearance:none;height:44px;padding:0 44px 0 var(--s2);font:500 15px/1 var(--font);color:var(--text);background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-sm);cursor:pointer;transition:border-color .2s}
+.select select:hover{border-color:#464646}
+.select svg{position:absolute;right:16px;color:var(--text-2);pointer-events:none}
+
+.clock{position:relative;display:grid;grid-template-columns:1.25fr 1fr 1fr 1.1fr;gap:6px;margin:var(--s4) 0 var(--s1);text-align:center}
+/* Doom-green crack running behind the numbers */
+.clock::before{content:"";position:absolute;left:-4px;right:-4px;top:-10px;bottom:-6px;z-index:0;pointer-events:none;opacity:.55;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'><polyline fill='none' stroke='%232fd16b' stroke-width='1.2' vector-effect='non-scaling-stroke' points='0,58 52,50 74,64 131,44 150,52 214,30 233,48 290,40 312,62 358,54 400,60'/><polyline fill='none' stroke='%232fd16b' stroke-width='1' vector-effect='non-scaling-stroke' opacity='.6' points='214,30 226,12 221,0'/></svg>") center/100% 100% no-repeat}
+.unit{position:relative;z-index:1;padding:10px 4px 8px;border:1px solid rgba(184,192,200,.3);border-radius:var(--r-sm)}
+.unit b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(50px,14.5vw,90px);line-height:1;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.unit span{display:block;margin-top:2px;font-size:12px;font-weight:500;color:var(--metal)}
+.unit.s{border-color:var(--doom);border-left-width:2px}
+.unit.s b{color:var(--doom);text-shadow:0 0 22px rgba(47,209,107,.4)}
+.live{display:none;text-align:center;padding:var(--s4) 0 var(--s2)}
+.live strong{font-family:var(--display);font-size:48px;font-weight:400;letter-spacing:.03em;color:var(--doom)}
+
+/* List */
+.head{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin:var(--s6) 0 var(--s1)}
+h2{margin:0;font-family:var(--display);font-size:32px;line-height:1;font-weight:400;letter-spacing:.02em}
+.ibtn{width:40px;height:40px;display:grid;place-items:center;background:transparent;border:1px solid var(--line);border-radius:var(--r-sm);color:var(--text-2);cursor:pointer;transition:color .2s,border-color .2s}
+.ibtn:hover:not(:disabled){color:var(--text);border-color:var(--metal)}
+.ibtn:disabled{opacity:.35;cursor:not-allowed}
+.search{position:relative;display:flex;align-items:center;margin-bottom:var(--s1)}
+.search>svg{position:absolute;left:14px;color:var(--text-2);pointer-events:none}
+.search input{width:100%;height:44px;padding:0 48px 0 42px;font:400 15px/1 var(--font);color:var(--text);background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-sm);transition:border-color .2s}
+.search input::placeholder{color:var(--text-2)}
+.search input:hover{border-color:#464646}
+.search input::-webkit-search-cancel-button{display:none}
+.search .ibtn{position:absolute;right:4px;width:36px;height:36px;border:0}
+
+.list{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.row{display:flex;align-items:center;gap:var(--s2);padding:12px var(--s2);border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row:hover{background:rgba(255,255,255,.03)}
+.row.sel{background:rgba(47,209,107,.08);box-shadow:inset 2px 0 var(--doom)}
+.main{flex:1;min-width:0}
+.name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{font-size:13px;color:var(--text-2);margin-top:2px}
+.end{text-align:right;flex:none}
+.cd{font-family:var(--display);font-size:22px;line-height:1.1;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.row.on .cd{color:var(--doom)}
+.mine{font-size:13px;color:var(--text-2);margin-top:2px}
+
+.empty{display:none;flex-direction:column;align-items:center;gap:var(--s1);padding:var(--s6) var(--s3);text-align:center;color:var(--text-2)}
+.empty svg{width:28px;height:28px;color:var(--doom-2)}
+.empty strong{color:var(--text);font-weight:500}
+.btn{height:44px;padding:0 var(--s3);margin-top:var(--s1);background:var(--doom);color:#061009;border:0;border-radius:var(--r-sm);font-weight:700;cursor:pointer;transition:background-color .2s}
+.btn:hover{background:var(--doom-2)}
+
+/* Modal */
+dialog{width:min(92vw,400px);padding:var(--s3);background:var(--card);color:var(--text);border:1px solid #3a4146;border-radius:var(--r)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog[open]{animation:rise .2s var(--ease)}
+dialog h3{margin:0 0 var(--s1);font-family:var(--display);font-size:30px;line-height:1;font-weight:400}
+dialog p{margin:0 0 var(--s3);color:var(--text-2)}
+dialog .btn{margin:0;width:100%}
+.bottom{height:var(--s4)}
+
+@media(max-width:480px){
+  .wrap{padding:0 var(--s2)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+</svg>
+
+<div class="wrap rise">
+  <nav>
+    <div>
+      <h1 class="logo"><span class="pre">Avengers:</span><span class="doom">Doomsday</span></h1>
+      <p class="dateline">In theaters December 18, 2026</p>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" aria-label="Countdown">
+      <div class="select">
+        <label class="sr" for="region">Region</label>
+        <select id="region"></select>
+        <svg class="i" aria-hidden="true"><use href="#chev"/></svg>
+      </div>
+      <div id="clock" class="clock" role="timer" aria-live="off">
+        <div class="unit"><b id="d">–</b><span>days</span></div>
+        <div class="unit"><b id="h">––</b><span>hours</span></div>
+        <div class="unit"><b id="m">––</b><span>minutes</span></div>
+        <div class="unit s"><b id="s">––</b><span>seconds</span></div>
+      </div>
+      <div id="live" class="live"><strong>Out now</strong></div>
+    </section>
+
+    <div class="head">
+      <h2>Release times</h2>
+      <button class="ibtn" id="info" type="button" aria-label="About these times"><svg class="i" aria-hidden="true"><use href="#info"/></svg></button>
+    </div>
+
+    <div class="search">
+      <svg class="i" aria-hidden="true"><use href="#search"/></svg>
+      <label class="sr" for="q">Search countries</label>
+      <input id="q" type="search" placeholder="Find a country" autocomplete="off">
+      <button class="ibtn" id="clear" type="button" aria-label="Clear search" disabled><svg class="i" aria-hidden="true"><use href="#x"/></svg></button>
+    </div>
+
+    <div class="list" id="listbox">
+      <div id="list"></div>
+      <div class="empty" id="empty">
+        <svg class="i" aria-hidden="true"><use href="#search"/></svg>
+        <strong id="empty-t">No results</strong>
+        <button class="btn" id="empty-clear" type="button">Clear search</button>
+      </div>
+    </div>
+  </main>
+  <div class="bottom"></div>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <h3 id="dlg-t">Release times</h3>
+  <p>Doomsday opens December 18, 2026. Each country gets midnight local time. The time on the right is that same moment on your clock.</p>
+  <button class="btn" id="dlg-close" type="button">Close</button>
+</dialog>
+
+<script>
+(function(){
+  var BASE=Date.UTC(2026,11,18,0,0,0);
+  var R=[
+    ["New Zealand",13,"12:00 AM NZDT"],
+    ["Australia",11,"12:00 AM AEDT"],
+    ["Japan",9,"12:00 AM JST"],
+    ["South Korea",9,"12:00 AM KST"],
+    ["Philippines",8,"12:00 AM PHT"],
+    ["Singapore",8,"12:00 AM SGT"],
+    ["India",5.5,"12:00 AM IST"],
+    ["United Arab Emirates",4,"12:00 AM GST"],
+    ["Saudi Arabia",3,"12:00 AM AST"],
+    ["Türkiye",3,"12:00 AM TRT"],
+    ["South Africa",2,"12:00 AM SAST"],
+    ["Germany",1,"12:00 AM CET"],
+    ["France",1,"12:00 AM CET"],
+    ["Italy",1,"12:00 AM CET"],
+    ["Spain",1,"12:00 AM CET"],
+    ["Netherlands",1,"12:00 AM CET"],
+    ["Poland",1,"12:00 AM CET"],
+    ["Sweden",1,"12:00 AM CET"],
+    ["United Kingdom",0,"12:00 AM GMT"],
+    ["Ireland",0,"12:00 AM GMT"],
+    ["Portugal",0,"12:00 AM WET"],
+    ["Brazil",-3,"12:00 AM BRT"],
+    ["Argentina",-3,"12:00 AM ART"],
+    ["Chile",-3,"12:00 AM CLST"],
+    ["United States",-5,"12:00 AM ET · 9:00 PM PT, Dec 17"],
+    ["Canada",-5,"12:00 AM ET"],
+    ["Colombia",-5,"12:00 AM COT"],
+    ["Mexico",-6,"12:00 AM CST"]
+  ];
+  R.forEach(function(r){r.t=BASE-r[1]*3600000;});
+  R.sort(function(a,b){return a.t-b.t;});
+
+  var $=function(i){return document.getElementById(i)};
+  var tz;try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+  function fmtMine(t){
+    try{return new Intl.DateTimeFormat(undefined,{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(new Date(t));}
+    catch(e){return new Date(t).toString();}
+  }
+  function pad(n){return n<10?"0"+n:""+n}
+  function parts(ms){var s=Math.floor(ms/1000);return{d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60}}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+
+  var sel=$("region"),list=$("list"),rows=[];
+  R.forEach(function(r,i){
+    var o=el("option",null,r[0]);o.value=i;sel.appendChild(o);
+    var row=el("div","row");
+    var main=el("div","main");
+    main.appendChild(el("div","name",r[0]));
+    main.appendChild(el("div","sub",r[2]));
+    var end=el("div","end");
+    var cd=el("div","cd");
+    end.appendChild(cd);
+    end.appendChild(el("div","mine",fmtMine(r.t)));
+    row.appendChild(main);row.appendChild(end);
+    list.appendChild(row);
+    rows.push({el:row,cd:cd,name:r[0].toLowerCase()});
+  });
+
+  var off=-new Date(BASE).getTimezoneOffset()/60,pick=-1;
+  if(tz&&tz.indexOf("America/")===0&&off<=-5&&off>=-8){pick=R.findIndex(function(r){return r[0]==="United States"});}
+  if(pick<0){pick=R.findIndex(function(r){return r[1]===off});}
+  if(pick<0){pick=R.findIndex(function(r){return r[0]==="United States"});}
+  sel.value=pick;
+
+  function setWhen(){
+    rows.forEach(function(x,i){x.el.classList.toggle("sel",i===+sel.value)});
+  }
+  sel.addEventListener("change",function(){setWhen();tick();});
+
+  function tick(){
+    var now=Date.now(),r=R[sel.value],diff=r.t-now;
+    if(diff<=0){$("clock").style.display="none";$("live").style.display="block";}
+    else{
+      $("clock").style.display="";$("live").style.display="none";
+      var p=parts(diff);
+      $("d").textContent=p.d;$("h").textContent=pad(p.h);$("m").textContent=pad(p.m);$("s").textContent=pad(p.s);
+    }
+    R.forEach(function(r,i){
+      var df=r.t-now,x=rows[i];
+      if(df<=0){x.el.classList.add("on");x.cd.textContent="Out now";}
+      else{
+        x.el.classList.remove("on");
+        var p=parts(df);
+        x.cd.textContent=(p.d>0?p.d+"d ":"")+pad(p.h)+":"+pad(p.m)+":"+pad(p.s);
+      }
+    });
+  }
+
+  var q=$("q"),clear=$("clear");
+  function filter(){
+    var v=q.value.trim().toLowerCase(),n=0;
+    rows.forEach(function(x){var show=!v||x.name.indexOf(v)>-1;x.el.style.display=show?"":"none";if(show)n++;});
+    clear.disabled=!q.value;
+    $("empty").style.display=n===0?"flex":"none";
+    if(n===0)$("empty-t").textContent="Nothing matches “"+q.value.trim()+"”";
+  }
+  function reset(){q.value="";filter();q.focus();}
+  q.addEventListener("input",filter);
+  clear.addEventListener("click",reset);
+  $("empty-clear").addEventListener("click",reset);
+  q.addEventListener("keydown",function(e){if(e.key==="Escape"&&q.value)reset();});
+
+  var dlg=$("dlg");
+  $("info").addEventListener("click",function(){if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");});
+  $("dlg-close").addEventListener("click",function(){dlg.close();});
+  dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close();});
+
+  setWhen();tick();filter();setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
